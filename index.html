@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Funciones Cuadráticas</title>
+  <style>
+    :root {
+      --primary-color: #2ba329;
+      --secondary-color: #f0f8ff;
+      --accent-color: #2ba329;
+      --fondo-animado: url('https://i.pinimg.com/originals/d4/81/f3/d481f3c72e283309071f79e01b05c06d.gif');
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: var(--secondary-color);
+      color: #333;
+      line-height: 1.6;
+    }
+    
+    header {
+      background: linear-gradient(135deg, var(--primary-color), #00264d);
+      color: white;
+      padding: 20px 0;
+      text-align: center;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    
+    h1 {
+      margin: 0 0 15px 0;
+      font-size: 2.2rem;
+    }
+    
+    nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+    
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 8px 15px;
+      border-radius: 20px;
+      transition: all 0.3s ease;
+      background-color: rgba(255,255,255,0.1);
+    }
+    
+    nav a:hover {
+      background-color: rgba(255,255,255,0.2);
+      transform: translateY(-2px);
+    }
+    
+    section {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 20px;
+      background-image: url('https://static.wixstatic.com/media/97b295_3349dbcd7e284899be41466def110e11~mv2.gif');
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+    
+    h2 {
+      color: white;
+      border-bottom: 2px solid var(--accent-color);
+      padding-bottom: 10px;
+    }
+    
+    h3 {
+      color: var(--accent-color);
+    }
+    
+    input {
+      margin: 5px;
+      padding: 8px;
+      width: 80px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    
+    button {
+      margin: 5px;
+      padding: 8px 15px;
+      cursor: pointer;
+      background-color: var(--accent-color);
+      color: white;
+      border: none;
+      border-radius: 4px;
+      transition: background-color 0.3s;
+    }
+    
+    button:hover {
+      background-color: var(--primary-color);
+    }
+    
+    canvas {
+      border: 1px solid #ccc;
+      margin-top: 15px;
+      background-color: #ffffff;
+      display: block;
+      max-width: 100%;
+    }
+    
+    .respuesta {
+      font-weight: bold;
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 5px;
+    }
+    
+    .ejercicio {
+      margin-bottom: 20px;
+      padding: 15px;
+      background-color: #f9f9f9;
+      border-left: 4px solid var(--accent-color);
+    }
+    
+    .video-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+    
+    iframe {
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    
+    .calculadora-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    
+    .inputs {
+      flex: 1;
+      min-width: 200px;
+    }
+    
+    .grafica-container {
+      flex: 2;
+      min-width: 300px;
+    }
+    
+    .resultados {
+      margin-top: 15px;
+      padding: 10px;
+      background-color: #f0f8ff;
+      border-radius: 5px;
+    }
+    
+    @media (max-width: 768px) {
+      section {
+        margin: 20px 10px;
+        padding: 15px;
+      }
+      
+      h1 {
+        font-size: 1.8rem;
+      }
+      
+      nav {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      nav a {
+        width: 80%;
+        text-align: center;
+      }
+      
+      .calculadora-container {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div style="display: flex; align-items: center; justify-content: space-between; padding: 15px; max-width: 1200px; margin: 0 auto;">
+      <div>
+        <h1 style="margin: 0 0 10px 0; font-size: 2rem;">Estudia las Funciones Cuadráticas</h1>
+        <nav style="display: flex; gap: 15px; flex-wrap: wrap;">
+          <a href="#teoria" style="color: white; text-decoration: none; font-weight: bold;">Teoría</a>
+          <a href="#ejemplos" style="color: white; text-decoration: none; font-weight: bold;">Ejemplos</a>
+          <a href="#calculadora" style="color: white; text-decoration: none; font-weight: bold;">Calculadora</a>
+          <a href="#ejercicios" style="color: white; text-decoration: none; font-weight: bold;">Ejercicios</a>
+          <a href="#interactivos" style="color: white; text-decoration: none; font-weight: bold;">Interactivos</a>
+          <a href="#videos" style="color: white; text-decoration: none; font-weight: bold;">Videos</a>
+        </nav>
+      </div>
+      <div style="display: flex; align-items: center; gap: 15px;">
+        <span style="color: white; font-weight: bold;">Maria Helena Cuadros Castañeda</span>
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSAlb35_N7U7PdNMx3_DHpjuubJR8k0tviY6BU1Up1gXzflW8LGaRRC-VtPlO0b_ZewNHY&usqp=CAU" alt="Usuario" style="width:120px; height: 120px;">
+      </div>
+    </div>
+  </header>
+
+
+  <section id="teoria">
+    <h2>¿Qué es una función cuadrática?</h2>
+    <p>Una función cuadrática tiene la forma <strong>f(x) = ax² + bx + c</strong>, donde a ≠ 0.</p>
+    <div class="ejercicio">
+      <h3>Características principales:</h3>
+      <ul>
+        <li><strong>Parábola:</strong> Su gráfica es una curva simétrica con forma de U.</li>
+        <li><strong>Vértice:</strong> Punto máximo o mínimo de la parábola. Se calcula con x = -b / (2a).</li>
+        <li><strong>Raíces:</strong> Soluciones de f(x) = 0 usando la fórmula cuadrática: x = [-b ± √(b² - 4ac)] / (2a).</li>
+        <li><strong>Dirección:</strong> Si a > 0 abre hacia arriba, si a < 0 abre hacia abajo.</li>
+        <li><strong>Eje de simetría:</strong> Línea vertical que pasa por el vértice: x = -b/(2a).</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="ejemplos">
+    <h2>Ejemplos</h2>
+    <div class="ejercicio">
+      <h3>Ejemplo 1: f(x) = x² - 4x + 3</h3>
+      <p><strong>Raíces:</strong> x = 1 y x = 3 (soluciones de x² - 4x + 3 = 0)</p>
+      <p><strong>Vértice:</strong> x = -(-4)/(2*1) = 2, y = f(2) = -1 → Vértice en (2, -1)</p>
+      <p><strong>Dirección:</strong> Como a = 1 > 0, la parábola abre hacia arriba</p>
+    </div>
+    
+    <div class="ejercicio">
+      <h3>Ejemplo 2: f(x) = -2x² + 4x + 1</h3>
+      <p><strong>Raíces:</strong> x = [ -4 ± √(16 + 8) ] / (-4) = [ -4 ± √24 ] / (-4) ≈ -0.22 y 2.22</p>
+      <p><strong>Vértice:</strong> x = -4/(2*(-2)) = 1, y = f(1) = 3 → Vértice en (1, 3)</p>
+      <p><strong>Dirección:</strong> Como a = -2 < 0, la parábola abre hacia abajo</p>
+    </div>
+  </section>
+
+  <section id="calculadora">
+    <h2>Calculadora de funciones cuadráticas</h2>
+    <p>Ingresa los valores de a, b y c para graficar la función f(x) = ax² + bx + c:</p>
+    
+    <div class="calculadora-container">
+      <div class="inputs">
+        <input type="number" id="a" placeholder="a" value="1">
+        <input type="number" id="b" placeholder="b" value="-4">
+        <input type="number" id="c" placeholder="c" value="3">
+        <button onclick="graficar()">Graficar</button>
+        
+        <div class="resultados" id="resultados">
+          <p>Ingresa valores y haz clic en "Graficar" para ver los resultados</p>
+        </div>
+      </div>
+      
+      <div class="grafica-container">
+        <canvas id="grafica" width="500" height="400"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <section id="ejercicios">
+    <h2>Ejercicios</h2>
+    <div class="ejercicio">
+      <h3>Ejercicio 1: Encuentra las raíces</h3>
+      <p>Encuentra las raíces de f(x) = x² - 6x + 8</p>
+      <button onclick="mostrarSolucion('sol1')">Mostrar solución</button>
+      <p id="sol1" class="respuesta" style="display:none;">Solución: x² - 6x + 8 = (x-2)(x-4) = 0 → Raíces: x=2 y x=4</p>
+    </div>
+    
+    <div class="ejercicio">
+      <h3>Ejercicio 2: Determina el vértice</h3>
+      <p>Determina el vértice de f(x) = 2x² + 4x - 5</p>
+      <button onclick="mostrarSolucion('sol2')">Mostrar solución</button>
+      <p id="sol2" class="respuesta" style="display:none;">Solución: x = -b/(2a) = -4/(2*2) = -1, y = f(-1) = 2(1) + 4(-1) - 5 = -7 → Vértice: (-1, -7)</p>
+    </div>
+    
+    <div class="ejercicio">
+      <h3>Ejercicio 3: Dirección de la parábola</h3>
+      <p>¿La parábola de f(x) = -x² + 3x + 2 abre hacia arriba o hacia abajo?</p>
+      <button onclick="mostrarSolucion('sol3')">Mostrar solución</button>
+      <p id="sol3" class="respuesta" style="display:none;">Solución: Como a = -1 < 0, la parábola abre hacia abajo.</p>
+    </div>
+  </section>
+
+  <section id="interactivos">
+    <h2>Ejercicios interactivos</h2>
+    
+    <div class="ejercicio">
+      <p><strong>Pregunta 1:</strong> ¿Cuál es el vértice de f(x) = x² - 6x + 8?</p>
+      <button onclick="verificarRespuesta('respuesta1', false, 'Incorrecto. El vértice se calcula con x = -b/(2a), que da x = 3. Luego y = f(3) = 9 - 18 + 8 = -1.')">a) (2, 4)</button>
+      <button onclick="verificarRespuesta('respuesta1', true, 'Correcto. x = -(-6)/(2*1) = 3, y = f(3) = 9 - 18 + 8 = -1 → Vértice: (3, -1)')">b) (3, -1)</button>
+      <button onclick="verificarRespuesta('respuesta1', false, 'Incorrecto. El vértice se calcula con x = -b/(2a), que da x = 3.')">c) (3, 0)</button>
+      <p id="respuesta1" class="respuesta"></p>
+    </div>
+    
+    <div class="ejercicio">
+      <p><strong>Pregunta 2:</strong> ¿Qué forma tiene la gráfica de una función cuadrática?</p>
+      <button onclick="verificarRespuesta('respuesta2', false, 'Incorrecto. Una línea recta representa funciones lineales.')">a) Línea recta</button>
+      <button onclick="verificarRespuesta('respuesta2', true, 'Correcto. Las funciones cuadráticas se grafican como parábolas.')">b) Parábola</button>
+      <button onclick="verificarRespuesta('respuesta2', false, 'Incorrecto. Los círculos no representan funciones cuadráticas.')">c) Círculo</button>
+      <p id="respuesta2" class="respuesta"></p>
+    </div>
+    
+    <div class="ejercicio">
+      <p><strong>Pregunta 3:</strong> ¿Cuál es la fórmula para encontrar las raíces de una función cuadrática?</p>
+      <button onclick="verificarRespuesta('respuesta3', false, 'Incorrecto. Esa es la fórmula del vértice.')">a) x = -b/(2a)</button>
+      <button onclick="verificarRespuesta('respuesta3', true, 'Correcto. La fórmula cuadrática es x = [-b ± √(b² - 4ac)] / (2a)')">b) x = [-b ± √(b² - 4ac)] / (2a)</button>
+      <button onclick="verificarRespuesta('respuesta3', false, 'Incorrecto. Esa no es la fórmula correcta.')">c) x = b² - 4ac</button>
+      <p id="respuesta3" class="respuesta"></p>
+    </div>
+  </section>
+
+  <section id="videos">
+    <h2>Videos explicativos</h2>
+    <p>Aprende visualmente con estos videos del profe Alex:</p>
+    
+    <div class="video-container">
+      <iframe width="400" height="225" src="https://www.youtube.com/embed/6JQw45YO3Fs" frameborder="0" allowfullscreen></iframe>
+      <iframe width="400" height="225" src="https://www.youtube.com/embed/lolGRSlyY5E" frameborder="0" allowfullscreen></iframe>
+    </div>
+  </section>
+
+  <script>
+    // Función para graficar la función cuadrática
+    function graficar() {
+      const a = parseFloat(document.getElementById("a").value);
+      const b = parseFloat(document.getElementById("b").value);
+      const c = parseFloat(document.getElementById("c").value);
+      const canvas = document.getElementById("grafica");
+      const ctx = canvas.getContext("2d");
+      
+      // Validar entrada
+      if (isNaN(a) || isNaN(b) || isNaN(c)) {
+        alert("Por favor, ingresa valores numéricos válidos para a, b y c.");
+        return;
+      }
+      
+      if (a === 0) {
+        alert("El valor de 'a' no puede ser cero en una función cuadrática.");
+        return;
+      }
+
+      // Limpiar canvas
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Dibujar cuadrícula
+      ctx.strokeStyle = "#e0e0e0";
+      ctx.lineWidth = 1;
+      
+      // Líneas verticales
+      for (let x = 0; x <= canvas.width; x += 25) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, canvas.height);
+        ctx.stroke();
+      }
+      
+      // Líneas horizontales
+      for (let y = 0; y <= canvas.height; y += 25) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(canvas.width, y);
+        ctx.stroke();
+      }
+
+      // Dibujar ejes
+      ctx.strokeStyle = "#000";
+      ctx.lineWidth = 2;
+      
+      // Eje X
+      ctx.beginPath();
+      ctx.moveTo(0, canvas.height / 2);
+      ctx.lineTo(canvas.width, canvas.height / 2);
+      ctx.stroke();
+      
+      // Eje Y
+      ctx.beginPath();
+      ctx.moveTo(canvas.width / 2, 0);
+      ctx.lineTo(canvas.width / 2, canvas.height);
+      ctx.stroke();
+
+      // Etiquetas de ejes
+      ctx.fillStyle = "#000";
+      ctx.font = "12px Arial";
+      ctx.textAlign = "center";
+      
+      // Etiquetas eje X
+      for (let i = -10; i <= 10; i += 2) {
+        if (i !== 0) {
+          const x = canvas.width / 2 + i * 25;
+          ctx.fillText(i.toString(), x, canvas.height / 2 + 15);
+        }
+      }
+      
+      // Etiquetas eje Y
+      ctx.textAlign = "right";
+      for (let i = -8; i <= 8; i += 2) {
+        if (i !== 0) {
+          const y = canvas.height / 2 - i * 25;
+          ctx.fillText(i.toString(), canvas.width / 2 - 5, y + 4);
+        }
+      }
+
+      // Dibujar la parábola
+      ctx.strokeStyle = "blue";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      
+      let primerPunto = true;
+      for (let x = -10; x <= 10; x += 0.1) {
+        const y = a * x * x + b * x + c;
+        
+        // Convertir coordenadas matemáticas a coordenadas canvas
+        const canvasX = canvas.width / 2 + x * 25;
+        const canvasY = canvas.height / 2 - y * 25;
+        
+        if (primerPunto) {
+          ctx.moveTo(canvasX, canvasY);
+          primerPunto = false;
+        } else {
+          ctx.lineTo(canvasX, canvasY);
+        }
+      }
+      
+      ctx.stroke();
+
+      // Calcular y mostrar información de la función
+      const verticeX = -b / (2 * a);
+      const verticeY = a * verticeX * verticeX + b * verticeX + c;
+      
+      const discriminante = b * b - 4 * a * c;
+      let raices = [];
+      
+      if (discriminante > 0) {
+        const raiz1 = (-b + Math.sqrt(discriminante)) / (2 * a);
+        const raiz2 = (-b - Math.sqrt(discriminante)) / (2 * a);
+        raices = [raiz1, raiz2];
+      } else if (discriminante === 0) {
+        const raiz = -b / (2 * a);
+        raices = [raiz];
+      }
+      
+      // Mostrar resultados
+      let resultadosHTML = `<h3>Resultados para f(x) = ${a}x² ${b >= 0 ? '+' : ''}${b}x ${c >= 0 ? '+' : ''}${c}</h3>`;
+      resultadosHTML += `<p><strong>Vértice:</strong> (${verticeX.toFixed(2)}, ${verticeY.toFixed(2)})</p>`;
+      resultadosHTML += `<p><strong>Dirección:</strong> ${a > 0 ? 'Abre hacia arriba' : 'Abre hacia abajo'}</p>`;
+      
+      if (raices.length === 2) {
+        resultadosHTML += `<p><strong>Raíces reales:</strong> x₁ = ${raices[0].toFixed(2)}, x₂ = ${raices[1].toFixed(2)}</p>`;
+      } else if (raices.length === 1) {
+        resultadosHTML += `<p><strong>Raíz real única:</strong> x = ${raices[0].toFixed(2)}</p>`;
+      } else {
+        resultadosHTML += `<p><strong>Raíces:</strong> No tiene raíces reales (discriminante negativo)</p>`;
+      }
+      
+      document.getElementById("resultados").innerHTML = resultadosHTML;
+    }
+
+    // Función para verificar respuestas en ejercicios interactivos
+    function verificarRespuesta(id, correcto, mensaje) {
+      const elemento = document.getElementById(id);
+      elemento.style.color = correcto ? "green" : "red";
+      elemento.innerHTML = correcto ? "✅ " + mensaje : "❌ " + mensaje;
+    }
+
+    // Función para mostrar soluciones de ejercicios
+    function mostrarSolucion(id) {
+      const elemento = document.getElementById(id);
+      elemento.style.display = elemento.style.display === "none" ? "block" : "none";
+    }
+
+    // Graficar la función por defecto al cargar la página
+    window.onload = function() {
+      graficar();
+    };
+  </script>
+</body>
+</html>
